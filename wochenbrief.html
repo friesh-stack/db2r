@@ -3,7 +3,7 @@
 <head><script>if(location.protocol==="http:"&&/(^|\.)([a-z-]*b2r\.[a-z]{2,3})$/i.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wochenbrief – Lesezeichen</title>
+<title>Wochenbrief: Literatur der Woche | Lesezeichen</title>
 <meta name="description" content="Der Lesezeichen-Wochenbrief: Literatur-Nachrichten der Woche, Bestseller mit Inhaltsangabe und neue Autorinnen und Autoren.">
 <link rel="alternate" type="application/rss+xml" title="Lesezeichen" href="feed.xml">
 <link href="fonts/fonts.css" rel="stylesheet">
@@ -47,7 +47,8 @@ main{max-width:860px;margin:0 auto;padding:22px max(4vw,14px) 50px;display:grid;
 footer{max-width:860px;margin:0 auto;padding:0 max(4vw,14px) 40px;font-size:14px;color:var(--muted)}
 </style>
 <style>.flg{height:.85em;width:auto;vertical-align:-.08em;border-radius:2px;box-shadow:0 0 0 1px #0002}</style>
-<script defer src="/zaehler.js"></script></head>
+<script defer src="/zaehler.js"></script><!--suche--><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="canonical" href="https://db2r.de/wochenbrief.html"><link rel="alternate" hreflang="x-default" href="https://eu-b2r.com/wochenbrief.html"><link rel="alternate" hreflang="de" href="https://db2r.de/wochenbrief.html"><link rel="alternate" hreflang="de-AT" href="https://at-b2r.at/wochenbrief.html"><link rel="alternate" hreflang="de-CH" href="https://ch-b2r.ch/wochenbrief.html"><link rel="alternate" hreflang="da" href="https://dk-b2r.dk/wochenbrief.html"><link rel="alternate" hreflang="sv" href="https://se-b2r.com/wochenbrief.html"><link rel="alternate" hreflang="en-GB" href="https://uk-b2r.com/wochenbrief.html"><link rel="alternate" hreflang="en-US" href="https://us-b2r.com/wochenbrief.html"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta property="og:type" content="website"><meta property="og:site_name" content="Lesezeichen"><meta property="og:title" content="Wochenbrief: Literatur der Woche | Lesezeichen"><meta property="og:description" content="Der Lesezeichen-Wochenbrief: Literatur-Nachrichten der Woche, Bestseller mit Inhaltsangabe und neue Autorinnen und Autoren."><meta property="og:url" content="https://db2r.de/wochenbrief.html"><meta property="og:image" content="https://db2r.de/bilder/bibliothek-1000.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://db2r.de/#anbieter","name":"Lesezeichen","url":"https://db2r.de/","logo":"https://db2r.de/icon-192.png"},{"@type":"WebSite","@id":"https://db2r.de/#website","url":"https://db2r.de/","name":"Lesezeichen","inLanguage":"de","publisher":{"@id":"https://db2r.de/#anbieter"}},{"@type":"WebPage","@id":"https://db2r.de/wochenbrief.html#seite","url":"https://db2r.de/wochenbrief.html","name":"Wochenbrief: Literatur der Woche | Lesezeichen","inLanguage":"de","isPartOf":{"@id":"https://db2r.de/#website"},"publisher":{"@id":"https://db2r.de/#anbieter"},"description":"Der Lesezeichen-Wochenbrief: Literatur-Nachrichten der Woche, Bestseller mit Inhaltsangabe und neue Autorinnen und Autoren.","primaryImageOfPage":"https://db2r.de/bilder/bibliothek-1000.jpg","about":"Literatur"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lesezeichen","item":"https://db2r.de/"},{"@type":"ListItem","position":2,"name":"Wochenbrief: Literatur der Woche | Lesezeichen","item":"https://db2r.de/wochenbrief.html"}]}]}</script><!--/suche-->
+</head>
 <body>
 <header class="top">
   <nav class="nav"><a class="logo" href="./"><i></i><span class="wm"><span class="dm" id="dm"><b>eu-</b>b2r<b>.com</b></span><small><span data-i18n="nl_h">Der Lesezeichen-Wochenbrief</span></small></span></a>
@@ -90,7 +91,7 @@ const SITE=m0&&TL[m0[2]]?{land:TL[m0[2]][0],lang:TL[m0[2]][1]}:m0&&PX[m0[1]]?{la
 if(m0)$("#dm").innerHTML=`<b>${esc(m0[1])}</b>b2r<b>.${esc(m0[2])}</b>`;
 let I18N={},LANG="de",BUCH={buecher:[]},NEWS={meldungen:[]},AUT={autoren:[]};const ORIG={};
 const t=(k,v={})=>{let x=(I18N[LANG]&&I18N[LANG][k])??(I18N.de&&I18N.de[k])??k;for(const n in v)x=x.split("{"+n+"}").join(v[n]);return x};
-function applyLang(){document.documentElement.lang=LANG;$$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(!(k in ORIG))ORIG[k]=el.innerHTML;el.innerHTML=LANG==="de"?ORIG[k]:(I18N[LANG]&&I18N[LANG][k])??ORIG[k]})}
+function applyLang(){document.documentElement.lang=LANG;$$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(!(k in ORIG))ORIG[k]=el.innerHTML;el.innerHTML=(I18N[LANG]&&I18N[LANG][k])??(I18N.de&&I18N.de[k])??ORIG[k]})}
 let UE={t:{}};const tx=s=>s&&UE.t&&UE.t[s]&&UE.t[s][LANG]||s;
 const load=async(f,fb)=>{try{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw 0;return await r.json()}catch(e){return fb}};
 function kw(d){const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-day);const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y)/864e5+1)/7)}

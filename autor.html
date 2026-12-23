@@ -3,7 +3,7 @@
 <head><script>if(location.protocol==="http:"&&/(^|\.)([a-z-]*b2r\.[a-z]{2,3})$/i.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autorinnen und Autoren – Lesezeichen</title>
+<title>Autorinnen und Autoren – Bücher und Leseproben | Lesezeichen</title>
 <meta name="description" content="Autorenseiten auf Lesezeichen: Kurzvorstellung, Werke, Leseproben und Bestell-Links.">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
@@ -73,7 +73,8 @@ footer{background:var(--brand-deep);color:#c9d6cf;font-size:14px}footer a{color:
 </style>
 <style>.flg{height:.85em;width:auto;vertical-align:-.08em;border-radius:2px;box-shadow:0 0 0 1px #0002}</style>
 <style>.st-acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.st-acts .btn{cursor:pointer}</style>
-<script defer src="/zaehler.js"></script></head>
+<script defer src="/zaehler.js"></script><!--suche--><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="canonical" href="https://db2r.de/autor.html"><link rel="alternate" hreflang="x-default" href="https://eu-b2r.com/autor.html"><link rel="alternate" hreflang="de" href="https://db2r.de/autor.html"><link rel="alternate" hreflang="de-AT" href="https://at-b2r.at/autor.html"><link rel="alternate" hreflang="de-CH" href="https://ch-b2r.ch/autor.html"><link rel="alternate" hreflang="da" href="https://dk-b2r.dk/autor.html"><link rel="alternate" hreflang="sv" href="https://se-b2r.com/autor.html"><link rel="alternate" hreflang="en-GB" href="https://uk-b2r.com/autor.html"><link rel="alternate" hreflang="en-US" href="https://us-b2r.com/autor.html"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta property="og:type" content="website"><meta property="og:site_name" content="Lesezeichen"><meta property="og:title" content="Autorinnen und Autoren – Bücher und Leseproben | Lesezeichen"><meta property="og:description" content="Autorenseiten auf Lesezeichen: Kurzvorstellung, Werke, Leseproben und Bestell-Links."><meta property="og:url" content="https://db2r.de/autor.html"><meta property="og:image" content="https://db2r.de/bilder/bibliothek-1000.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://db2r.de/#anbieter","name":"Lesezeichen","url":"https://db2r.de/","logo":"https://db2r.de/icon-192.png"},{"@type":"WebSite","@id":"https://db2r.de/#website","url":"https://db2r.de/","name":"Lesezeichen","inLanguage":"de","publisher":{"@id":"https://db2r.de/#anbieter"}},{"@type":"WebPage","@id":"https://db2r.de/autor.html#seite","url":"https://db2r.de/autor.html","name":"Autorinnen und Autoren – Bücher und Leseproben | Lesezeichen","inLanguage":"de","isPartOf":{"@id":"https://db2r.de/#website"},"publisher":{"@id":"https://db2r.de/#anbieter"},"description":"Autorenseiten auf Lesezeichen: Kurzvorstellung, Werke, Leseproben und Bestell-Links.","primaryImageOfPage":"https://db2r.de/bilder/bibliothek-1000.jpg","about":"Literatur"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lesezeichen","item":"https://db2r.de/"},{"@type":"ListItem","position":2,"name":"Autorinnen und Autoren – Bücher und Leseproben | Lesezeichen","item":"https://db2r.de/autor.html"}]}]}</script><!--/suche-->
+</head>
 <body>
 <header class="top">
   <nav class="nav">
@@ -98,9 +99,9 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
 const store={get(k,d){try{const v=localStorage.getItem("lz_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("lz_"+k,JSON.stringify(v))}catch(e){}}};
 const LOC={de:1,en:1,it:1,fr:1,es:1,da:1,sv:1,no:1};
-let I18N={},LANG="de",DATA={autoren:[]};const ORIG={},TITLE0=document.title;
+let I18N={},LANG="de",DATA={autoren:[]};const ORIG={},TITLE0=document.title,LANG0=(document.documentElement.lang||"de").slice(0,2);
 const t=(k,v={})=>{let x=(I18N[LANG]&&I18N[LANG][k])??(I18N.de&&I18N.de[k])??k;for(const n in v)x=x.split("{"+n+"}").join(v[n]);return x};
-function applyLang(){document.documentElement.lang=LANG;if(/^Autorinnen und Autoren/.test(document.title)||document.title===TITLE0)document.title=t("ap_list_title");document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(!(k in ORIG))ORIG[k]=el.innerHTML;el.innerHTML=LANG==="de"?ORIG[k]:(I18N[LANG]&&I18N[LANG][k])??ORIG[k]})}
+function applyLang(){document.documentElement.lang=LANG;if(document.title===TITLE0&&!window.AUTOR_ID&&I18N.de&&LANG!==LANG0)document.title=t("ap_list_title");document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(!(k in ORIG))ORIG[k]=el.innerHTML;el.innerHTML=(I18N[LANG]&&I18N[LANG][k])??(I18N.de&&I18N.de[k])??ORIG[k]})}
 async function load(f,fb){try{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw 0;return await r.json()}catch(e){return fb}}
 const SITE=(()=>{const h=location.hostname.toLowerCase().replace(/^www\./,""),m=h.match(/^([a-z-]*?)b2r\.([a-z]{2,3})$/);const L={de:"de",at:"de",ch:"de",it:"it",fr:"fr",es:"es",dk:"da",se:"sv",no:"no"};if(m&&L[m[2]])return{pre:m[1],tld:"."+m[2],lang:L[m[2]]};if(m&&{"uk-":1,"us-":1,"se-":1}[m[1]])return{pre:m[1],tld:"."+m[2],lang:{"se-":"sv"}[m[1]]||"en"};return{pre:"eu-",tld:".com",lang:null}})();
 $("#dm").innerHTML=`<b>${esc(SITE.pre)}</b>b2r<b>${esc(SITE.tld)}</b>`;
